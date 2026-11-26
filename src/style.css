@@ -1,0 +1,321 @@
+:root {
+  /* Textbook / Diagram Bright Theme */
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-soft: #f1f5f9;
+  --text-main: #1e293b;
+  --text-sub: #475569;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Technology Color Coding */
+  --html-color: #ea580c;
+  --html-bg: #fff7ed;
+  --html-border: #fed7aa;
+
+  --js-color: #ca8a04;
+  --js-text: #854d0e;
+  --js-bg: #fefce8;
+  --js-border: #fde047;
+
+  --css-color: #2563eb;
+  --css-bg: #eff6ff;
+  --css-border: #bfdbfe;
+
+  --open-color: #059669;
+  --open-bg: #ecfdf5;
+  --open-border: #a7f3d0;
+
+  --danger-color: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+
+  --xray-accent: #6366f1;
+  --xray-bg: #eef2ff;
+
+  --font-heading: 'M PLUS Rounded 1c', 'Noto Sans JP', 'Hiragino Maru Gothic ProN', sans-serif;
+  --font-body: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.09);
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  /* Subtle textbook graph-paper dot pattern */
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 22px 22px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  margin: 0;
+  line-height: 1.35;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Shared Section Card */
+.chapter-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  scroll-margin-top: 16px;
+}
+
+.chapter-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px dashed var(--border-color);
+}
+
+.chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-badge.is-html {
+  background: var(--html-bg);
+  color: var(--html-color);
+  border: 1.5px solid var(--html-border);
+}
+
+.chapter-badge.is-xray {
+  background: var(--xray-bg);
+  color: var(--xray-accent);
+  border: 1.5px solid #c7d2fe;
+}
+
+.chapter-badge.is-css {
+  background: var(--css-bg);
+  color: var(--css-color);
+  border: 1.5px solid var(--css-border);
+}
+
+.chapter-badge.is-morph {
+  background: var(--open-bg);
+  color: var(--open-color);
+  border: 1.5px solid var(--open-border);
+}
+
+.chapter-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.chapter-lead {
+  margin: 0.4rem 0 0;
+  color: var(--text-sub);
+  font-size: 0.96rem;
+}
+
+/* Shared Tech Pills */
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  border-radius: 6px;
+}
+
+.tech-pill.html {
+  background: var(--html-bg);
+  color: var(--html-color);
+  border: 1px solid var(--html-border);
+}
+
+.tech-pill.js {
+  background: var(--js-bg);
+  color: var(--js-text);
+  border: 1px solid var(--js-border);
+}
+
+.tech-pill.css {
+  background: var(--css-bg);
+  color: var(--css-color);
+  border: 1px solid var(--css-border);
+}
+
+.tech-pill.open {
+  background: var(--open-bg);
+  color: var(--open-color);
+  border: 1px solid var(--open-border);
+}
+
+/* Code Block */
+.code-box {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-radius: 12px;
+  padding: 0.95rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  margin: 0;
+}
+
+.code-box .tok-tag {
+  color: #fb923c;
+}
+.code-box .tok-attr {
+  color: #93c5fd;
+}
+.code-box .tok-str {
+  color: #86efac;
+}
+.code-box .tok-kw {
+  color: #facc15;
+}
+.code-box .tok-prop {
+  color: #7dd3fc;
+}
+.code-box .tok-val {
+  color: #fde68a;
+}
+.code-box .tok-comment {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Buttons */
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+  border: 2px solid #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.94rem;
+  box-shadow: 0 4px 0 #1d4ed8;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.primary-btn:hover {
+  background: #1d4ed8;
+}
+
+.primary-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1d4ed8;
+}
+
+.primary-btn.is-open {
+  background: #059669;
+  border-color: #059669;
+  box-shadow: 0 4px 0 #047857;
+}
+
+.primary-btn.is-open:hover {
+  background: #047857;
+}
+
+.soft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.86rem;
+  transition: all 0.15s ease;
+}
+
+.soft-btn:hover {
+  background: var(--bg-soft);
+  border-color: #94a3b8;
+}
+
+.soft-btn.active {
+  background: var(--css-bg);
+  border-color: var(--css-color);
+  color: var(--css-color);
+}
+
+/* Textbook Callout Note */
+.callout-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 12px;
+  background: #fefce8;
+  border: 1.5px solid #fde047;
+  color: #713f12;
+  font-size: 0.9rem;
+}
+
+.callout-note .callout-icon {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .chapter-card {
+    padding: 1.35rem;
+  }
+  .chapter-title {
+    font-size: 1.3rem;
+  }
+}
