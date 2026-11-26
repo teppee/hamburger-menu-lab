@@ -121,6 +121,12 @@ button {
   margin-bottom: 0.5rem;
 }
 
+.chapter-badge.is-prep {
+  background: #f5f3ff;
+  color: #7c3aed;
+  border: 1.5px solid #ddd6fe;
+}
+
 .chapter-badge.is-html {
   background: var(--html-bg);
   color: var(--html-color);

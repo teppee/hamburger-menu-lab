@@ -1,10 +1,12 @@
 <script setup>
+import PositionPrepSection from './components/PositionPrepSection.vue'
 import StepFlowSection from './components/StepFlowSection.vue'
 import XrayViewportSection from './components/XrayViewportSection.vue'
 import CssLabSection from './components/CssLabSection.vue'
 import IconMorphSection from './components/IconMorphSection.vue'
 
 const chapters = [
+  { id: 'chapter-0', num: '00', label: '配置と重なり' },
   { id: 'chapter-1', num: '01', label: '3ステップ構造' },
   { id: 'chapter-2', num: '02', label: 'X線可視化ビュー' },
   { id: 'chapter-3', num: '03', label: 'CSS実験ラボ' },
@@ -66,6 +68,7 @@ const chapters = [
 
     <!-- Main Content -->
     <main class="container main-content">
+      <PositionPrepSection />
       <StepFlowSection />
       <XrayViewportSection />
       <CssLabSection />
